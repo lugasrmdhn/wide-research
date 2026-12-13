@@ -37,6 +37,12 @@ Manager output contract:
 6. Reply to the user immediately that wide research has started; do not block on completion.
 7. In the final user-facing output, report verified coverage (`success_count/total`) and unresolved gaps. Distinguish pending, failed, stopped, and never-started inputs. Count completed items once, even if they needed several attempts.
 
+## House adaptation — how lugas works
+
+- For volatile fields (prices, availability, status, ratings), each worker must record the live source it read and when it read it (WIB). A value a worker could not verify from a live source goes in `failures` or is marked unverified in `notes` — never fill a schema field with a remembered or typical value.
+- The final report to lugas is brief and in casual Indonesian: coverage first (`success_count/total`), then the results, then the gaps by name. Do not bury failed or never-started inputs inside an average or a summary sentence.
+- The manager picks and combines any other installed skills the subtasks need (live page checks, social search, places) without asking lugas per skill; note which were used in `notes`.
+
 ## Available connectors
 
 - This skill uses native tools and does not require an account connector.
